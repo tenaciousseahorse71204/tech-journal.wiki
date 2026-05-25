@@ -232,3 +232,60 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - Always double-check the subnet mask before entering the route.
   - The next-hop IP should be the router interface on the other side of the link.
   - Static routing works well for small networks, but it can become hard to manage if there are many subnets.
+
+### Lab 10-1 - Configuring RIPv2 on Cisco Routers
+
+- Summary:
+  - In this lab, I configured RIPv2 on Cisco routers in Packet Tracer so the routers could automatically learn routes to remote networks instead of using static routes.
+
+- Main concepts:
+  - RIP stands for Routing Information Protocol.
+  - RIPv2 is a dynamic routing protocol that allows routers to share routing information with each other.
+  - RIP uses hop count as its metric.
+  - The maximum hop count for RIP is 15. A hop count of 16 means the route is unreachable.
+  - Routers using RIP advertise the networks they know to neighboring routers.
+  - RIP-learned routes show up in the routing table with the letter `R`.
+
+- Useful commands / steps:
+  - `enable`
+    - Used to enter privileged EXEC mode.
+  - `config terminal`
+    - Used to enter global configuration mode.
+  - `router rip`
+    - Used to start RIP configuration mode.
+  - `version 2`
+    - Used to enable RIPv2.
+  - `network [network address]`
+    - Used to tell the router which directly connected networks to advertise.
+  - `show ip route`
+    - Used to view the router’s routing table and check if RIP routes were learned.
+
+- Example RIP configuration:
+  - `router rip`
+  - `version 2`
+  - `network 192.168.30.0`
+  - `network 10.10.20.0`
+
+- What I observed:
+  - After configuring RIPv2 on the routers, the routers were able to learn about networks that were not directly connected.
+  - In the `show ip route` output, RIP-learned routes were marked with `R`.
+  - The routing tables showed both directly connected routes and routes learned through RIP.
+  - In Simulation Mode, I filtered for RIP packets and inspected the RIP packet details.
+  - The RIPv2 packet details included the network address, subnet mask, next-hop IP address, and metric.
+
+- Answer / explanation:
+  - RIPv2 works by having routers advertise their routing information to neighboring routers. Instead of manually entering every route like static routing, RIP allows routers to share the networks they know about. The routers then add learned routes to their routing tables. RIP uses hop count as the metric, so routes with fewer hops are preferred.
+
+- Problems / troubleshooting:
+  - I had to make sure RIPv2 was enabled with the `version 2` command.
+  - I had to make sure the correct directly connected networks were entered with the `network` command.
+  - I used `show ip route` to confirm that the routers were learning routes through RIP.
+  - In Simulation Mode, I had to adjust the event filters so only RIP packets were visible.
+  - I checked the RIP packet details to make sure the route information was being advertised between routers.
+
+- Notes for the future:
+  - Use `router rip` and `version 2` to configure RIPv2.
+  - Only advertise networks that are directly connected to the router.
+  - Use `show ip route` to check if RIP routes were learned.
+  - Routes marked with `R` are RIP routes.
+  - RIP is easier than static routing for learning routes automatically, but it is limited because it only supports up to 15 hops.
