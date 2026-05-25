@@ -185,3 +185,50 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - For a larger internetwork with many subnets, static routes would require a lot of manual configuration.
   - If a route changes, the static route has to be updated manually.
   - Larger networks usually use dynamic routing protocols instead of relying only on static routes.
+
+### Lab 8-2 - Static Routing on Edge Routers
+
+- Summary:
+  - In this lab, I used Packet Tracer to set up a small business network with two sites, West and East, and configured static routes so the different subnets could communicate with each other.
+
+- Main concepts:
+  - Static routing is used to manually tell routers how to reach remote networks.
+  - Routers only know about directly connected networks unless routes are added.
+  - A static route uses the destination network, subnet mask, and next-hop IP address.
+  - Subnetting is used to divide a larger network into smaller networks for different departments or sites.
+  - The next-hop IP is the router interface that traffic should be sent to next.
+
+- Useful commands / steps:
+  - `enable`
+    - Used to enter privileged EXEC mode.
+  - `config terminal`
+    - Used to enter global configuration mode.
+  - `ip route [network address] [subnet mask] [next-hop IP]`
+    - Used to manually add a static route.
+  - Static routes used on Router 1 / West Router:
+    - `ip route 154.103.19.0 255.255.255.128 192.168.0.2`
+    - `ip route 154.103.19.128 255.255.255.192 192.168.0.2`
+  - Static routes used on Router 2 / East Router:
+    - `ip route 154.103.16.0 255.255.254.0 192.168.0.1`
+    - `ip route 154.103.18.0 255.255.255.0 192.168.0.1`
+
+- What I observed:
+  - Before static routes were added, SalesWest1 could not successfully ping SalesEast because the routers did not know how to reach the remote networks.
+  - After adding the static routes, SalesWest1 was able to ping SalesEast.
+  - FinanceEast was also able to ping FinanceWest.
+  - This showed that the routers were forwarding packets correctly between the West and East sites.
+
+- Answer / explanation:
+  - When SalesWest1 tries to ping SalesEast, the PC sends the traffic to its default gateway. At first, the West router does not know where the SalesEast network is, so the packets cannot reach the destination. After static routes are added, each router knows which next-hop IP to use for the remote networks. This allows traffic to travel between the West and East networks.
+
+- Problems / troubleshooting:
+  - One issue was accidentally using a host IP instead of the network ID when configuring a static route.
+  - For example, `154.103.18.1` caused an error because it is a usable host/default gateway IP, not the network address.
+  - The correct network address was `154.103.18.0`.
+  - I also had to make sure the subnet mask matched the correct subnet, such as using `255.255.255.192` for the FinanceEast `/26` network.
+
+- Notes for the future:
+  - Static routes should point to network IDs, not individual PCs.
+  - Always double-check the subnet mask before entering the route.
+  - The next-hop IP should be the router interface on the other side of the link.
+  - Static routing works well for small networks, but it can become hard to manage if there are many subnets.
