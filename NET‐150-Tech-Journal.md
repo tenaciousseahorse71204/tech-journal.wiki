@@ -497,3 +497,47 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - VLAN numbers and names should be consistent across switches.
   - Devices in different VLANs need routing to communicate.
 
+### Lab 12-1 - Building a WLAN in Packet Tracer
+
+- Summary:
+  - In this lab, I configured a wireless LAN in Packet Tracer using a wireless router, WPA2 security, DHCP, and wireless laptop clients. I also connected the wireless network to a wired router and web server.
+
+- Main concepts:
+  - A WLAN allows devices to connect to a network wirelessly through an access point or wireless router.
+  - SSID is the name of the wireless network.
+  - WPA2-Personal uses a passphrase to authenticate wireless clients and encrypt wireless traffic.
+  - DHCP automatically assigns IP addresses to devices that join the network.
+  - If SSID broadcast is disabled, clients must manually enter the SSID to connect.
+  - Wireless clients can access wired network resources if routing and IP settings are configured correctly.
+
+- Useful steps:
+  - On the wireless router, set the Internet connection type to Static IP.
+  - Configure the wireless router Internet IP as `192.168.1.2`.
+  - Set the wireless router gateway to `192.168.1.1`.
+  - Enable DHCP on the wireless router.
+  - Configure the SSID for the wireless network.
+  - Disable SSID broadcast.
+  - Set wireless security to WPA2-Personal.
+  - Configure a passphrase.
+  - On each laptop, manually create a wireless profile using the SSID and passphrase.
+  - Use DHCP so the laptops receive IP addresses automatically.
+  - Use the laptop web browser to connect to the web server.
+
+- What I observed:
+  - Laptop1 was able to connect to the WLAN after manually entering the SSID and WPA2 passphrase.
+  - The laptop received network settings through DHCP.
+  - Laptop2 and Laptop3 were also able to connect to the wireless network.
+  - After the wired router and web server were configured, the laptops could connect to the web server through the browser.
+
+- Problems / troubleshooting:
+  - Since SSID broadcast was disabled, I had to manually enter the wireless network name on the laptops.
+  - I had to make sure the WPA2 passphrase matched exactly on the wireless router and laptops.
+  - I also had to check that DHCP was enabled so the laptops could automatically receive IP addresses.
+  - If a laptop could not reach the web server, I checked the laptop wireless connection, IP settings, default gateway, and router connections.
+
+- Notes for the future:
+  - Use WPA2-Personal to secure a basic wireless network.
+  - If SSID broadcast is off, clients need the exact SSID entered manually.
+  - DHCP makes wireless setup easier because clients receive IP addresses automatically.
+  - Always check signal/link quality and IP information after connecting a wireless client.
+  - When troubleshooting WLAN issues, check SSID, password, DHCP, gateway, and physical/router connections.
