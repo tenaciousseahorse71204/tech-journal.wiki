@@ -342,3 +342,55 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - Use `show ip ospf neighbor` to check neighbor status.
   - Use `show ip route ospf` to confirm OSPF routes were learned.
   - Use `show ip ospf 1` for detailed OSPF information.
+
+### Lab 10-2 - ARP Packet Tracer Lab
+
+- Summary:
+  - In this lab, I used Packet Tracer to build a small LAN with four PCs connected to a switch, then observed MAC addresses, ARP behavior, and the switch MAC address table.
+
+- Main concepts:
+  - ARP is used to match an IP address to a MAC address on the local network.
+  - A switch learns MAC addresses by looking at the source MAC address of frames coming into each port.
+  - PCs on the same network/subnet can communicate through a switch without needing a router.
+  - The switch MAC address table shows which MAC address is connected to which switch port.
+
+- Useful commands / steps:
+  - `arp -a`
+    - Used on a PC to view the ARP table.
+  - `ping 10.10.10.103`
+    - Used from PC0 to test communication with PC3.
+  - `enable`
+    - Used on the switch to enter admin/privileged mode.
+  - `show mac-address-table`
+    - Used on the switch to view learned MAC addresses and their ports.
+
+- What I observed:
+  - Before assigning IP addresses, PC0 had a MAC address but did not have an IP address assigned.
+  - The switch did not have IP addresses assigned by default.
+  - I assigned the PCs IP addresses on the same network:
+    - PC0: `10.10.10.100`
+    - PC1: `10.10.10.101`
+    - PC2: `10.10.10.102`
+    - PC3: `10.10.10.103`
+  - After connecting the PCs to the switch and pinging between them, the switch learned their MAC addresses.
+  - The switch MAC address table showed each PC’s MAC address and the port it was connected to.
+
+- MAC address table:
+  - `0001.6461.e15b` → `Fa0/11`
+  - `0006.2a30.3b1b` → `Fa0/12`
+  - `000c.85a4.812b` → `Fa0/10`
+  - `00e0.f72c.0979` → `Fa0/13`
+
+- Answer / explanation:
+  - PCs are on the same network when they share the same network address/subnet. In this lab, all PCs used the `10.10.10.0/24` network with the subnet mask `255.255.255.0`, so they could communicate through the switch without needing a router. When PC0 pinged PC3, ARP helped find PC3’s MAC address, and the switch used its MAC address table to forward the frames to the correct port.
+
+- Problems / troubleshooting:
+  - One thing I had to check was that each PC was connected to the correct switch port.
+  - I also had to make sure all PCs were assigned IP addresses in the same subnet.
+  - After running the ping, I checked the switch MAC address table to confirm that the switch learned the connected devices.
+
+- Notes for the future:
+  - Use `arp -a` to check ARP entries on a PC.
+  - Use `show mac-address-table` to check what MAC addresses the switch has learned.
+  - A switch forwards frames based on MAC addresses, not IP addresses.
+  - Devices on the same subnet can communicate directly through a switch.
