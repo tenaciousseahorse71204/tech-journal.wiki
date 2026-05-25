@@ -394,3 +394,58 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - Use `show mac-address-table` to check what MAC addresses the switch has learned.
   - A switch forwards frames based on MAC addresses, not IP addresses.
   - Devices on the same subnet can communicate directly through a switch.
+
+### Lab 10-3 - Simple 2 Network Packet Tracer Lab
+
+- Summary:
+  - In this lab, I built a simple Packet Tracer network with two different networks connected by a router. I tested connectivity between the Foster laptop and Skiff server, inspected HTTP traffic in Simulation Mode, and practiced saving the router configuration.
+
+- Main concepts:
+  - Routers connect different networks together.
+  - Each side of the router is its own network and broadcast domain.
+  - Devices on different networks need a router/default gateway to communicate.
+  - Packet Tracer Simulation Mode lets you watch packets move through the network step by step.
+  - Router configurations need to be saved so they stay after the router is powered off.
+
+- Useful commands / steps:
+  - `ping [destination IP]`
+    - Used to test connectivity between the Foster laptop and Skiff server.
+  - Web Browser on the laptop:
+    - Used to enter the server IP address and generate HTTP traffic.
+  - Simulation Mode:
+    - Used to watch packets move through the network one step at a time.
+  - Capture/Forward:
+    - Used to move packets hop-by-hop in Simulation Mode.
+  - Save NVRAM:
+    - Used to save the router configuration.
+
+- What I observed:
+  - The Foster network used `192.168.3.0/24`.
+  - The Skiff network used `192.168.1.0/24`.
+  - The router had interface IPs for both networks:
+    - `FastEthernet0/0`: `192.168.1.1/24`
+    - `FastEthernet0/1`: `192.168.3.1/24`
+  - After the router and devices were configured, the Foster laptop could ping the Skiff server.
+  - In Simulation Mode, I was able to inspect packet details and see source/destination IP information in the HTTP traffic.
+
+- Simulation Mode:
+  - To use Simulation Mode, I clicked the stopwatch icon in the lower-right corner of Packet Tracer.
+  - I used the event filters to choose what packet types I wanted to see.
+  - Then I used Capture/Forward to move packets through the network step by step.
+  - This made it easier to see how traffic moved from the laptop, through the router, and to the server.
+
+- Saving router configurations:
+  - To save the router configuration, I went to the router’s Config tab and used the Save NVRAM option.
+  - After saving, I went to the Physical tab, powered the router off, and turned it back on.
+  - The router interface IP addresses were still there after powering it back on, which showed that the configuration was saved.
+
+- Packet Tracer tips:
+  - Use Simulation Mode when you want to see how packets move through the network.
+  - Use Show All/None in the event filters to quickly narrow down packet types.
+  - Use Capture/Forward to follow packets one step at a time.
+  - Save the router configuration before power cycling the router.
+  - Check router interfaces after restarting to make sure the IP addresses were saved.
+
+- Problems / troubleshooting:
+  - I had to make sure the router interfaces had the correct IP addresses for each network.
+  - I also had to make sure the devices used the correct default gateway so traffic could cross between the Foster and Skiff networks.
