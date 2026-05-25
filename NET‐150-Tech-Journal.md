@@ -289,3 +289,56 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - Use `show ip route` to check if RIP routes were learned.
   - Routes marked with `R` are RIP routes.
   - RIP is easier than static routing for learning routes automatically, but it is limited because it only supports up to 15 hops.
+
+### Lab 10-2 - Configuring OSPFv2 on Cisco Routers
+
+- Summary:
+  - In this lab, I configured OSPFv2 on Cisco routers in Packet Tracer so the routers could dynamically learn routes to remote networks.
+
+- Main concepts:
+  - OSPF stands for Open Shortest Path First.
+  - OSPFv2 is used for IPv4 routing.
+  - OSPF is a dynamic routing protocol, meaning routers can automatically learn routes from each other.
+  - OSPF uses cost as its metric to choose the best route.
+  - Lower cost routes are preferred over higher cost routes.
+  - OSPF neighbors must form before routers can share routing information.
+
+- Useful commands / steps:
+  - `enable`
+    - Used to enter privileged EXEC mode.
+  - `config terminal`
+    - Used to enter global configuration mode.
+  - `router ospf 1`
+    - Used to start OSPF process 1.
+  - `network [network address] [wildcard mask] area 0`
+    - Used to advertise directly connected networks into OSPF.
+  - `show ip ospf neighbor`
+    - Used to check OSPF neighbor relationships.
+  - `show ip route ospf`
+    - Used to view routes learned through OSPF.
+  - `show ip ospf 1`
+    - Used to view detailed OSPF process information.
+
+- What I observed:
+  - After configuring OSPFv2, the routers formed OSPF neighbor relationships.
+  - The `show ip ospf neighbor` command showed which routers became neighbors.
+  - The `show ip route ospf` command showed routes learned through OSPF.
+  - OSPF routes showed costs in the routing table.
+  - The lowest-cost route was the preferred route.
+  - The `show ip ospf 1` command showed detailed OSPF information for each router.
+
+- Answer / explanation:
+  - OSPFv2 lets routers share routing information automatically instead of manually adding static routes. Each router advertises its connected networks into OSPF. Then the routers use OSPF cost to decide the best path to each network. Routes with lower costs are preferred because they are considered better paths.
+
+- Problems / troubleshooting:
+  - I accidentally added an extra network while configuring OSPF.
+  - To check it, I used `show ip route ospf` and compared the routes to the actual topology.
+  - The extra route did not break anything, but I noted it so the routing table made more sense.
+
+- Notes for the future:
+  - Use `router ospf 1` to start OSPF configuration.
+  - Use the correct network address and wildcard mask when adding OSPF networks.
+  - Make sure the routers are in the same OSPF area if they need to form neighbors.
+  - Use `show ip ospf neighbor` to check neighbor status.
+  - Use `show ip route ospf` to confirm OSPF routes were learned.
+  - Use `show ip ospf 1` for detailed OSPF information.
