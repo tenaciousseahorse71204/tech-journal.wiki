@@ -290,7 +290,7 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - Routes marked with `R` are RIP routes.
   - RIP is easier than static routing for learning routes automatically, but it is limited because it only supports up to 15 hops.
 
-### Lab 10-2 - Configuring OSPFv2 on Cisco Routers
+### Lab 10-1 - Configuring OSPFv2 on Cisco Routers
 
 - Summary:
   - In this lab, I configured OSPFv2 on Cisco routers in Packet Tracer so the routers could dynamically learn routes to remote networks.
