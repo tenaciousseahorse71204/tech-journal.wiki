@@ -450,3 +450,50 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - I had to make sure the router interfaces had the correct IP addresses for each network.
   - I also had to make sure the devices used the correct default gateway so traffic could cross between the Foster and Skiff networks.
 
+### Lab 11-1 - VLANs in Packet Tracer Part 1
+
+- Summary:
+  - In this lab, I configured VLANs in Packet Tracer so devices in the same department VLAN could communicate across switches, while devices in different VLANs could not communicate without routing.
+
+- Main concepts:
+  - VLANs are used to separate a network into different logical networks.
+  - Each VLAN acts like its own Layer 2 broadcast domain.
+  - Devices in the same VLAN can communicate with each other, even if they are connected to different switches.
+  - Devices in different VLANs cannot communicate unless a Layer 3 device, like a router or multilayer switch, routes traffic between them.
+  - Access ports are used for end devices.
+  - Trunk ports are used between switches and can carry traffic for multiple VLANs.
+
+- Useful commands / steps:
+  - Create VLANs in the switch VLAN Database:
+    - VLAN 10: `ENG`
+    - VLAN 20: `MKT`
+    - VLAN 30: `ACT`
+  - Configure access ports:
+    - `FastEthernet0/1` → VLAN 10
+    - `FastEthernet0/2` → VLAN 20
+    - `FastEthernet0/3` → VLAN 30
+  - Configure trunk ports:
+    - Set the GigabitEthernet ports between switches to trunk mode.
+    - Allow VLANs 10, 20, and 30 across the trunk links.
+
+- What I observed:
+  - ENG PCs were able to ping other ENG PCs.
+  - MKT PCs were able to ping other MKT PCs.
+  - ACT PCs were able to ping other ACT PCs.
+  - PCs on different VLANs could not ping each other.
+  - This showed that VLANs separate traffic logically, even when devices are connected to the same physical switch network.
+
+- Answer / explanation:
+  - PCs on different VLANs cannot ping each other because each VLAN is its own separate Layer 2 broadcast domain. A switch can forward traffic within the same VLAN, but it cannot route traffic between different VLANs by itself. To communicate between VLANs, a Layer 3 device like a router or multilayer switch is needed.
+
+- Problems / troubleshooting:
+  - I had to make sure each PC was connected to the correct switch port for its VLAN.
+  - I also had to make sure the trunk ports between switches allowed VLANs 10, 20, and 30.
+  - If a same-VLAN ping failed, I checked the PC IP address, VLAN assignment, and trunk port settings.
+
+- Notes for the future:
+  - Access ports connect end devices to one VLAN.
+  - Trunk ports connect switches and carry multiple VLANs.
+  - VLAN numbers and names should be consistent across switches.
+  - Devices in different VLANs need routing to communicate.
+
