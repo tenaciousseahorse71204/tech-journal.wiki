@@ -128,3 +128,60 @@ This tech journal is where I will keep notes from NET-150 lectures and labs. It 
   - The first Echo Request in traceroute usually starts with TTL `1`.
   - Time-to-live exceeded packets show the routers along the path.
   - The final successful reply shows that the destination IP was reached.
+
+### Lab 8-1 - Packet Tracer: Static Routing
+
+- Summary:
+  - In this lab, I used Cisco Packet Tracer to configure static routes between multiple routers so PCs on different networks could communicate with each other.
+
+- Main concepts:
+  - Routers only know about networks that are directly connected to them unless routes are added.
+  - Static routes tell a router how to reach a remote network.
+  - A static route includes the destination network, subnet mask, and next-hop IP address.
+  - Without static routes, pings to devices on other networks can fail because the router does not know where to send the packets.
+  - The `show ip route` command is used to view the router’s routing table.
+
+- Useful commands / steps:
+  - Enter privileged EXEC mode:
+    - `enable`
+  - Enter global configuration mode:
+    - `config terminal`
+  - Add static routes:
+    - `ip route [destination network] [subnet mask] [next-hop IP]`
+  - View the routing table:
+    - `show ip route`
+  - Example static route commands used:
+    - `ip route 192.168.20.0 255.255.255.0 10.10.10.1`
+    - `ip route 192.168.30.0 255.255.255.0 10.10.10.1`
+    - `ip route 10.10.20.0 255.255.255.0 10.10.10.1`
+
+- What I observed:
+  - PC0 had the following network information:
+    - IP Address: `192.168.30.3`
+    - Default Gateway: `192.168.30.1`
+  - PC0 was able to ping its default gateway.
+  - PC0 was able to ping PC1 because it was on the same local network.
+  - Before static routes were added, PC0 could not ping PCs on the other networks.
+  - After the static routes were configured, the PCs were able to communicate across different networks.
+  - The successful pings showed that the routers were forwarding packets correctly between the networks.
+
+- Answer / explanation:
+  - The pings to other networks failed at first because the routers only knew about their directly connected networks. They did not automatically know how to reach the remote LANs. After static routes were added, each router had instructions for where to forward packets that were going to other networks. This allowed traffic to cross multiple routers and reach PCs on remote subnets.
+
+- `show ip route` notes:
+  - The `show ip route` command shows the router’s routing table.
+  - It lists directly connected networks and any manually configured static routes.
+  - The routing table also shows the next-hop IP address or outgoing interface the router uses to reach each remote network.
+  - On R3, the static routes told the router to send traffic for remote networks through R1 using the next-hop IP address `10.10.10.1`.
+
+- Problems / troubleshooting:
+  - At first, pings to other networks failed because the routers did not have routes to those remote networks.
+  - I had to add static routes so each router knew where to forward traffic.
+  - I used successful ping results to confirm that the static routes were working.
+  - I also used `show ip route` to check that the routes were added to the routing table.
+
+- Notes for the future:
+  - Static routes are useful for small networks, but they can become hard to manage in larger networks.
+  - For a larger internetwork with many subnets, static routes would require a lot of manual configuration.
+  - If a route changes, the static route has to be updated manually.
+  - Larger networks usually use dynamic routing protocols instead of relying only on static routes.
